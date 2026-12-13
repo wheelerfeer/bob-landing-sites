@@ -21,7 +21,9 @@ conda activate bob-landing
 
 | Script | What it does |
 |---|---|
-| `scripts/00_check_coverage.py` | Checks which datasets cover the study areas |
+| `scripts/00_check_coverage.py` | Checks which Planetary Computer datasets cover the study areas |
+| `scripts/00b_check_usgs_1m.py` | Checks USGS for 1 m lidar DEMs and point clouds over the study areas |
+| `scripts/01_get_data.py` | Downloads the 1 m DEM and NAIP photo for an area, aligned pixel-for-pixel (`benchmark` or `southfork`) |
 | *(more scripts added as the project is built)* | |
 
 All settings (paths, study areas, slope and length limits) are in `config.py`.
