@@ -16,6 +16,7 @@ DATA_PROCESSED = PROJECT_DIR / "data" / "processed"
 AOI_DIR = PROJECT_DIR / "data" / "aoi"
 FIGURES = PROJECT_DIR / "outputs" / "figures"
 TABLES = PROJECT_DIR / "outputs" / "tables"
+MODELS = PROJECT_DIR / "models"
 
 # ---------------------------------------------------------------------------
 # Landing-site rules (set by the pilot: Wheeler Feer)
@@ -74,4 +75,20 @@ COLLECTIONS = {
     "3dep-lidar-hag": "Height above ground from lidar (trees and obstacles)",
     "3dep-seamless": "USGS seamless DEM (backup if lidar is missing)",
     "naip": "Aerial photos, about 1 m or better (for land cover)",
+}
+
+# ---------------------------------------------------------------------------
+# Machine-learning settings
+# ---------------------------------------------------------------------------
+RANDOM_SEED = 42            # fixed so results are the same every run (reproducible)
+
+# Unsupervised land cover (script 03)
+TEXTURE_WINDOW_M = 5.0      # window for photo texture (tree crowns vs. smooth meadow)
+KMEANS_SAMPLE = 200_000     # pixels used to fit k-means
+N_CLUSTERS = 6              # chosen k; revisit after looking at the elbow chart
+
+# Names given to each cluster after inspecting the map and summary table.
+# Filled in by hand once we see the clusters, e.g. {0: "pavement/gravel", 1: "conifer forest"}
+CLUSTER_NAMES = {
+    "benchmark": {},
 }

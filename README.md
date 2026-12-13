@@ -26,6 +26,8 @@ conda activate bob-landing
 | `scripts/01_get_data.py` | Downloads the lidar DEM and NAIP photo for an area, aligned pixel-for-pixel (`benchmark` or `southfork`) |
 | `scripts/02_terrain_features.py` | Computes slope and roughness; checks the DEM against FAA runway data at Benchmark |
 | `scripts/02b_plot_terrain.py` | Four-panel figure: photo, shaded relief, slope, roughness |
+| `scripts/03_unsupervised_landcover.py` | k-means land cover from NAIP (unsupervised classification) |
+| `scripts/03b_plot_landcover.py` | Cluster map next to the photo, and the elbow chart |
 | *(more scripts added as the project is built)* | |
 
 All settings (paths, study areas, slope and length limits) are in `config.py`.
@@ -40,6 +42,7 @@ scripts/           numbered scripts, run in order
 data/aoi/          hand-drawn study-area outline
 data/raw/          downloaded data (created by the scripts, not stored in GitHub)
 data/processed/    intermediate rasters (created by the scripts)
+models/            fitted models (k-means, Random Forest)
 outputs/           figures and tables for the report
 ```
 
