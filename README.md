@@ -23,7 +23,9 @@ conda activate bob-landing
 |---|---|
 | `scripts/00_check_coverage.py` | Checks which Planetary Computer datasets cover the study areas |
 | `scripts/00b_check_usgs_1m.py` | Checks USGS for 1 m lidar DEMs and point clouds over the study areas |
-| `scripts/01_get_data.py` | Downloads the 1 m DEM and NAIP photo for an area, aligned pixel-for-pixel (`benchmark` or `southfork`) |
+| `scripts/01_get_data.py` | Downloads the lidar DEM and NAIP photo for an area, aligned pixel-for-pixel (`benchmark` or `southfork`) |
+| `scripts/02_terrain_features.py` | Computes slope and roughness; checks the DEM against FAA runway data at Benchmark |
+| `scripts/02b_plot_terrain.py` | Four-panel figure: photo, shaded relief, slope, roughness |
 | *(more scripts added as the project is built)* | |
 
 All settings (paths, study areas, slope and length limits) are in `config.py`.
@@ -32,6 +34,7 @@ All settings (paths, study areas, slope and length limits) are in `config.py`.
 
 ```
 config.py          settings shared by every script
+terrain_tools.py   terrain math (slope, roughness) used by the scripts
 environment.yml    Python packages needed
 scripts/           numbered scripts, run in order
 data/aoi/          hand-drawn study-area outline

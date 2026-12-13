@@ -42,8 +42,18 @@ BENCHMARK_RUNWAY_ENDS = {
     "RWY 30": {"lat": 47.475833, "lon": -112.864500, "elev_ft": 5434.0},
 }
 
-# Pixel size (meters) that every layer is aligned to.
-PIXEL_SIZE_M = 1.0
+# Pixel size (meters) that every layer is aligned to, per study area.
+# Benchmark is small, so we keep the full 1 m detail. The South Fork area is
+# about 30 x 22 km: at 1 m that is ~660 million pixels per layer (too much for
+# a laptop), so we use 2 m there. A 300 ft corridor is still ~46 pixels long.
+PIXEL_SIZE_M = {"benchmark": 1.0, "southfork": 2.0}
+
+# ---------------------------------------------------------------------------
+# Terrain settings (used by terrain_tools.py and script 02)
+# ---------------------------------------------------------------------------
+SMOOTH_SIGMA_M = 3.0        # blur size for the "big shape" of the land, in meters
+ROUGHNESS_WINDOW_M = 5.0    # window for measuring small bumps, in meters
+RUNWAY_HALF_WIDTH_M = 15.0  # Benchmark runway is 100 ft (~30 m) wide
 
 # Main study area: South Fork Flathead above the White River confluence.
 # Drawn by hand and saved as a GeoJSON or KML file in data/aoi/.
