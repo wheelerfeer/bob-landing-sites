@@ -87,8 +87,25 @@ TEXTURE_WINDOW_M = 5.0      # window for photo texture (tree crowns vs. smooth m
 KMEANS_SAMPLE = 200_000     # pixels used to fit k-means
 N_CLUSTERS = 6              # chosen k; revisit after looking at the elbow chart
 
-# Names given to each cluster after inspecting the map and summary table.
-# Filled in by hand once we see the clusters, e.g. {0: "pavement/gravel", 1: "conifer forest"}
+# Names given to each cluster after comparing the cluster map with the photo
+# (field check by the pilot, Dec 12). Clusters 0, 2, 3 and 5 are all dense
+# conifer timber that k-means split by brightness (sun, shade, shadow).
 CLUSTER_NAMES = {
-    "benchmark": {},
+    "benchmark": {
+        0: "dense timber (sunlit)",
+        1: "open ground (runway, road, meadow, gravel)",
+        2: "dense timber (shadow)",
+        3: "dense timber (shaded)",
+        4: "sparse trees",
+        5: "dense timber (textured)",
+    },
+}
+
+# The same clusters grouped by what they mean for a landing.
+CLUSTER_GROUPS = {
+    "benchmark": {
+        "open_ground": [1],
+        "sparse_trees": [4],
+        "dense_timber": [0, 2, 3, 5],
+    },
 }

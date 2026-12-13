@@ -1,0 +1,4 @@
+site,pixels,roughness_median_cm,roughness_p90_cm,pct_rougher_than_10cm,slope_median_deg,pct_open_ground_cluster
+deadfall_meadow,81804,4.2,8.3,5.0,17.9,52.0
+clean_meadow,34115,3.3,6.8,2.3,14.0,60.5
+runway,43093,1.5,4.0,0.3,1.4,99.2
