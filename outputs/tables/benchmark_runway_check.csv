@@ -1,0 +1,9 @@
+check,published,dem,difference
+RWY 12 elevation (m),1620.32,1620.91,0.6
+RWY 30 elevation (m),1656.28,1656.96,0.68
+runway length between ends (m),1828.8,1823.4,-5.4
+average grade (degrees),1.13,1.13,0.0
+median slope (deg) ON runway,,1.247,
+median slope (deg) whole pilot area,,16.432,
+median roughness (m) ON runway,,0.008,
+median roughness (m) whole pilot area,,0.056,
