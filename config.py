@@ -35,6 +35,16 @@ SLOPE_SENSITIVITY_DEG = [5, 10, 15]      # re-run with these along-track limits 
 # This box adds roughly 1.2-1.5 km of margin around the runway.
 BENCHMARK_BBOX = (-112.900, 47.465, -112.845, 47.500)
 
+# Runway ends (latitude, longitude) and published elevations in feet,
+# from the FAA airport record (via SkyVector). Used later to check the DEM.
+BENCHMARK_RUNWAY_ENDS = {
+    "RWY 12": {"lat": 47.488333, "lon": -112.880167, "elev_ft": 5316.0},
+    "RWY 30": {"lat": 47.475833, "lon": -112.864500, "elev_ft": 5434.0},
+}
+
+# Pixel size (meters) that every layer is aligned to.
+PIXEL_SIZE_M = 1.0
+
 # Main study area: South Fork Flathead above the White River confluence.
 # Drawn by hand and saved as a GeoJSON or KML file in data/aoi/.
 # Scripts read its outline from that file, so there is no box here yet.
