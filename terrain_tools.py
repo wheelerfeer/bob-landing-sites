@@ -81,3 +81,38 @@ def roughness(dem, dem_smooth, window_px):
     """
     residual = dem.astype("float32") - dem_smooth
     return local_std(residual, window_px)
+
+
+def oriented_corridors(ok, heading_deg, length_px, width_px):
+    """Find every place a straight corridor fits entirely inside 'ok' ground.
+
+    ok         : True/False grid, True = ground acceptable for this heading
+    heading_deg: compass direction of the corridor (0 = north, 90 = east)
+    Returns a True/False grid: True for pixels that are part of at least one
+    full-size corridor (length_px long, width_px wide) pointing that way.
+
+    How (plain language):
+      1. Rotate the map so the heading points left-to-right.
+      2. Slide a window along each row: a spot passes only if ALL pixels in a
+         window as long as the corridor are acceptable (window average = 1).
+      3. Do the same across the rows for the corridor's width.
+         Surviving pixels are the CENTERS of corridors that fit.
+      4. Grow each center back out to the full corridor rectangle, so the
+         result shows the whole usable strip, not just its middle.
+      5. Rotate back and crop to the original map size.
+    Morphologists call steps 2-4 an "opening" with a rectangle.
+    """
+    height, width = ok.shape
+    angle = heading_deg - 90           # rotation that puts the heading along the rows
+    rotated = ndimage.rotate(ok.astype("float32"), angle, reshape=True, order=0, cval=0.0)
+
+    fits_length = ndimage.uniform_filter1d(rotated, length_px, axis=1, mode="constant") > 0.999
+    centers = ndimage.uniform_filter1d(fits_length.astype("float32"), width_px, axis=0, mode="constant") > 0.999
+
+    grown = ndimage.uniform_filter1d(centers.astype("float32"), width_px, axis=0, mode="constant") > 1e-3
+    grown = ndimage.uniform_filter1d(grown.astype("float32"), length_px, axis=1, mode="constant") > 1e-3
+
+    back = ndimage.rotate(grown.astype("float32"), -angle, reshape=True, order=0, cval=0.0) > 0.5
+    r0 = (back.shape[0] - height) // 2
+    c0 = (back.shape[1] - width) // 2
+    return back[r0:r0 + height, c0:c0 + width] & ok

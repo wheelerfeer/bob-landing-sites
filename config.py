@@ -109,3 +109,12 @@ CLUSTER_GROUPS = {
         "dense_timber": [0, 2, 3, 5],
     },
 }
+
+# ---------------------------------------------------------------------------
+# Corridor rules (script 04). Defaults chosen tonight; the pilot can adjust.
+# ---------------------------------------------------------------------------
+CORRIDOR_WIDTH_M = 15.0     # ~50 ft: wingspan of a typical single (~36 ft) plus margin
+HEADING_STEP_DEG = 10       # test headings 0, 10, ... 170 (each also covers its reciprocal)
+MAX_ROUGHNESS_CM = 7 * 2.54  # 7 inches (pilot's limit); bumps rougher than this disqualify a corridor
+TREE_WINDOW_M = 9.0         # neighborhood used to measure tree cover
+MAX_TREE_FRACTION = 0.2     # at most 20% of that neighborhood may be tree pixels

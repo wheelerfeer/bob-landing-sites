@@ -29,6 +29,8 @@ conda activate bob-landing
 | `scripts/02c_compare_sites.py` | Compares roughness, slope and land cover at hand-drawn test sites (e.g., clean vs. deadfall meadow) |
 | `scripts/03_unsupervised_landcover.py` | k-means land cover from NAIP (unsupervised classification) |
 | `scripts/03b_plot_landcover.py` | Cluster map next to the photo, and the elbow chart |
+| `scripts/04_corridors_rules.py` | Rule-based model: finds 300 ft corridors meeting slope, roughness and tree rules in 18 directions |
+| `scripts/04b_plot_corridors.py` | Map of corridors over the photo, colored by number of working directions |
 | *(more scripts added as the project is built)* | |
 
 All settings (paths, study areas, slope and length limits) are in `config.py`.
