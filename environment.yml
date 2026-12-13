@@ -1,0 +1,30 @@
+# Conda environment for the backcountry landing-site project.
+# Create it once with:   conda env create -f environment.yml
+# Then activate it with: conda activate bob-landing
+# In PyCharm: Settings > Project > Python Interpreter > Add > Conda > Existing > bob-landing
+name: bob-landing
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  # Core data handling (required by the assignment)
+  - numpy
+  - pandas
+  - scipy
+  # Plotting (required: Matplotlib or Seaborn - we use both)
+  - matplotlib
+  - seaborn
+  # Geospatial (required: GeoPandas and/or Rasterio - we use both)
+  - geopandas
+  - pyogrio
+  - rasterio
+  - rioxarray
+  - xarray          # encouraged by the assignment
+  # Machine learning and image processing
+  - scikit-learn    # required: Random Forest and k-means
+  - scikit-image    # extra library not taught in class
+  # Data access through a STAC catalog (encouraged by the assignment)
+  - pystac-client
+  - planetary-computer
+  # Interactive web map the instructor can open
+  - folium

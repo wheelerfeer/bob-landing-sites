@@ -1,0 +1,12 @@
+# Large rasters are downloaded by the scripts, not stored in GitHub
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Python and editor clutter
+__pycache__/
+*.pyc
+.idea/
+.ipynb_checkpoints/
+.DS_Store

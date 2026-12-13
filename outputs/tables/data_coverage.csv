@@ -1,0 +1,9 @@
+area,dataset,purpose,tiles_found,years,pixel_size_m
+Benchmark pilot,3dep-lidar-dtm,Bare-earth elevation from lidar (ground surface),0,unknown,not listed
+Benchmark pilot,3dep-lidar-hag,Height above ground from lidar (trees and obstacles),0,unknown,not listed
+Benchmark pilot,3dep-seamless,USGS seamless DEM (backup if lidar is missing),2,2013,"10, 30"
+Benchmark pilot,naip,"Aerial photos, about 1 m or better (for land cover)",24,"2011, 2013, 2015, 2017, 2021, 2025","0.3, 0.6, 1.0"
+South Fork AOI,3dep-lidar-dtm,Bare-earth elevation from lidar (ground surface),0,unknown,not listed
+South Fork AOI,3dep-lidar-hag,Height above ground from lidar (trees and obstacles),0,unknown,not listed
+South Fork AOI,3dep-seamless,USGS seamless DEM (backup if lidar is missing),2,2013,"10, 30"
+South Fork AOI,naip,"Aerial photos, about 1 m or better (for land cover)",180,"2011, 2013, 2015, 2016, 2017, 2021, 2025","0.3, 0.6, 1.0"
