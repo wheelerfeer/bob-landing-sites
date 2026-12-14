@@ -23,19 +23,19 @@ conda activate bob-landing
 |---|---|
 | `scripts/00_check_coverage.py` | Checks which Planetary Computer datasets cover the study areas |
 | `scripts/00b_check_usgs_1m.py` | Checks USGS for 1 m lidar DEMs and point clouds over the study areas |
-| `scripts/01_get_data.py` | Downloads the lidar DEM and NAIP photo for an area, aligned pixel-for-pixel (`benchmark` or `southfork`) |
-| `scripts/02_terrain_features.py` | Computes slope and roughness; checks the DEM against FAA runway data at Benchmark |
-| `scripts/02b_plot_terrain.py` | Four-panel figure: photo, shaded relief, slope, roughness |
-| `scripts/02c_compare_sites.py` | Compares roughness, slope and land cover at hand-drawn test sites (e.g., clean vs. deadfall meadow) |
+| `scripts/01_get_data.py` | Downloads the lidar DEM and NAIP photo for an area |
+| `scripts/02_terrain_features.py` | Computes slope and roughness and checks the DEM against FAA runway data specifically at Benchmark |
+| `scripts/02b_plot_terrain.py` | Four panel figure: photo, shaded relief, slope, roughness |
+| `scripts/02c_compare_sites.py` | Compares roughness, slope and land cover at test sites |
 | `scripts/03_unsupervised_landcover.py` | k-means land cover from NAIP (unsupervised classification) |
-| `scripts/03b_plot_landcover.py` | Cluster map next to the photo, and the elbow chart |
-| `scripts/04_corridors_rules.py` | Rule-based model: finds 300 ft corridors meeting slope, roughness and tree rules in 18 directions |
+| `scripts/03b_plot_landcover.py` | Generates cluster map next to the photo, and an elbow chart |
+| `scripts/04_corridors_rules.py` | Rule based model: finds 300 ft corridors meeting slope, roughness and tree rules in all directions |
 | `scripts/04b_plot_corridors.py` | Map of corridors over the photo, colored by number of working directions |
-| `scripts/05_train_random_forest.py` | Supervised model: trains a Random Forest on the pilot's Safe/Unsafe polygons; spatial cross-validation; compares with the rule-based model |
+| `scripts/05_train_random_forest.py` | Supervised model: trains a Random Forest on the users's Safe/Unsafe polygons; spatial cross-validation; compares with the rule-based model |
 | `scripts/05b_plot_accuracy.py` | Confusion matrices, precision-recall curve, feature importance |
 | `scripts/05c_cluster_check.py` | Diagnostic: which k-means clusters fall inside the Safe/Unsafe polygons |
 | `scripts/06_predict_and_compare.py` | Maps the Random Forest over the study area, finds its corridors, compares with the rule-based corridors |
-| `scripts/07_interactive_map.py` | Interactive web map (open in a browser): both models' corridors and the training polygons |
+| `scripts/07_interactive_map.py` | Interactive web map: both models' corridors and the training polygons |
 | *(more scripts added as the project is built)* | |
 
 All settings (paths, study areas, slope and length limits) are in `config.py`.
