@@ -1,9 +1,9 @@
 measure,value
-"corridor area, rule-based (ha)",4589.2
-"corridor area, Random Forest (ha)",56.0
-"separate landing areas, rule-based",2054.0
-"separate landing areas, Random Forest",48.0
-area found by both (ha),56.0
-area found only by rule-based (ha),4533.1
+"corridor area, rule-based (ha)",1526.1
+"corridor area, Random Forest (ha)",56.1
+"separate landing areas, rule-based",963.0
+"separate landing areas, Random Forest",40.0
+area found by both (ha),56.1
+area found only by rule-based (ha),1470.0
 area found only by Random Forest (ha),0.0
-agreement (intersection over union),0.012
+agreement (intersection over union),0.037
