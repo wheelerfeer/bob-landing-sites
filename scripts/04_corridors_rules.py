@@ -12,6 +12,7 @@ THE RULES (all set in config.py)
       - slope ALONG the corridor   <= 15 degrees   (uphill or downhill)
       - slope ACROSS the corridor  <= 7 degrees    (side slope can roll the aircraft)
       - roughness                  <= MAX_ROUGHNESS_CM
+      - no water nearby
       - tree cover nearby          <= MAX_TREE_FRACTION
         (share of pixels within TREE_WINDOW_M that k-means called trees;
          this turns the speckled cluster map into a smooth "how treed is it here")
@@ -81,7 +82,12 @@ def main():
     trees = np.isin(clusters, groups["sparse_trees"] + groups["dense_timber"]).astype("float32")
     tree_fraction = ndimage.uniform_filter(trees, size=odd(config.TREE_WINDOW_M / pixel))
 
-    surface_ok = valid & (rough_cm <= config.MAX_ROUGHNESS_CM) & (tree_fraction <= config.MAX_TREE_FRACTION)
+    # Water: no corridor may touch a water pixel (a lake is flat and smooth, but not landable).
+    water = np.isin(clusters, groups.get("water", [])).astype("float32")
+    near_water = ndimage.uniform_filter(water, size=odd(config.TREE_WINDOW_M / pixel)) > 1e-6
+
+    surface_ok = (valid & (rough_cm <= config.MAX_ROUGHNESS_CM)
+                  & (tree_fraction <= config.MAX_TREE_FRACTION) & ~near_water)
     print(f"{100 * surface_ok.mean():.1f}% of pixels pass the surface rules (roughness and trees)")
 
     length_px = int(round(config.MIN_LENGTH_M / pixel))

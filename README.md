@@ -31,6 +31,11 @@ conda activate bob-landing
 | `scripts/03b_plot_landcover.py` | Cluster map next to the photo, and the elbow chart |
 | `scripts/04_corridors_rules.py` | Rule-based model: finds 300 ft corridors meeting slope, roughness and tree rules in 18 directions |
 | `scripts/04b_plot_corridors.py` | Map of corridors over the photo, colored by number of working directions |
+| `scripts/05_train_random_forest.py` | Supervised model: trains a Random Forest on the pilot's Safe/Unsafe polygons; spatial cross-validation; compares with the rule-based model |
+| `scripts/05b_plot_accuracy.py` | Confusion matrices, precision-recall curve, feature importance |
+| `scripts/05c_cluster_check.py` | Diagnostic: which k-means clusters fall inside the Safe/Unsafe polygons |
+| `scripts/06_predict_and_compare.py` | Maps the Random Forest over the study area, finds its corridors, compares with the rule-based corridors |
+| `scripts/07_interactive_map.py` | Interactive web map (open in a browser): both models' corridors and the training polygons |
 | *(more scripts added as the project is built)* | |
 
 All settings (paths, study areas, slope and length limits) are in `config.py`.
@@ -39,13 +44,14 @@ All settings (paths, study areas, slope and length limits) are in `config.py`.
 
 ```
 config.py          settings shared by every script
-terrain_tools.py   terrain math (slope, roughness) used by the scripts
+terrain_tools.py   terrain math (slope, roughness, corridor finder) used by the scripts
+features.py        per-pixel features shared by the Random Forest scripts
 environment.yml    Python packages needed
 scripts/           numbered scripts, run in order
 data/aoi/          hand-drawn study-area outline
 data/raw/          downloaded data (created by the scripts, not stored in GitHub)
 data/processed/    intermediate rasters (created by the scripts)
-models/            fitted models (k-means, Random Forest)
+models/            fitted models (k-means; the Random Forest file is recreated by script 05 and not stored in GitHub)
 outputs/           figures and tables for the report
 ```
 

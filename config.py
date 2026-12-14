@@ -99,6 +99,16 @@ CLUSTER_NAMES = {
         4: "sparse trees",
         5: "dense timber (textured)",
     },
+    # South Fork (2 m pixels, larger area): first reading from the summary table
+    # and map; to be confirmed by the pilot.
+    "southfork": {
+        0: "water (lakes, deep river)",
+        1: "bare rock / gravel / scree",
+        2: "sunlit timber / green vegetation (mostly timber, see 05c)",
+        3: "dry grass / meadow",
+        4: "conifer timber (shaded)",
+        5: "conifer timber (textured)",
+    },
 }
 
 # The same clusters grouped by what they mean for a landing.
@@ -107,6 +117,17 @@ CLUSTER_GROUPS = {
         "open_ground": [1],
         "sparse_trees": [4],
         "dense_timber": [0, 2, 3, 5],
+        "water": [],
+    },
+    # South Fork regrouped after scripts/05c_cluster_check.py showed that the
+    # pilot's timber polygons fall mostly in cluster 2 (and 3), not 4/5, while
+    # Safe polygons contain almost no cluster 2 (2% of pixels). Cluster 3 mixes
+    # meadow, timber and deadfall and cannot be separated by k-means alone.
+    "southfork": {
+        "open_ground": [1, 3],
+        "sparse_trees": [],
+        "dense_timber": [2, 4, 5],
+        "water": [0],
     },
 }
 
@@ -118,3 +139,12 @@ HEADING_STEP_DEG = 10       # test headings 0, 10, ... 170 (each also covers its
 MAX_ROUGHNESS_CM = 7 * 2.54  # 7 inches (pilot's limit); bumps rougher than this disqualify a corridor
 TREE_WINDOW_M = 9.0         # neighborhood used to measure tree cover
 MAX_TREE_FRACTION = 0.2     # at most 20% of that neighborhood may be tree pixels
+
+# ---------------------------------------------------------------------------
+# Random Forest (scripts 05 and 06)
+# ---------------------------------------------------------------------------
+SAMPLES_PER_POLYGON = 2000  # cap so a few huge polygons don't dominate training
+CV_FOLDS = 5                # spatial cross-validation: polygons split into 5 groups
+RF_TREES = 200              # number of decision trees in the forest
+RF_MIN_LEAF = 5             # each tree leaf needs at least 5 pixels (limits overfitting)
+RF_SAFE_THRESHOLD = 0.5     # probability above which the forest calls a pixel safe

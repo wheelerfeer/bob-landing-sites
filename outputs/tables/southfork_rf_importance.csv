@@ -1,0 +1,10 @@
+feature,gini_importance,permutation_importance
+slope_deg,0.2726,0.1613
+brightness,0.1805,0.1246
+roughness_max_cm,0.1232,0.0804
+ndvi,0.1526,0.0737
+texture,0.1061,0.0557
+nir,0.0617,0.0381
+roughness_cm,0.0921,0.0343
+tree_fraction,0.0101,0.0032
+water_fraction,0.0012,-0.0

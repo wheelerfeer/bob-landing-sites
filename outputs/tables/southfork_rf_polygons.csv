@@ -1,0 +1,50 @@
+polygon_id,name,label,rf_share_safe,rf_correct,rule_share_safe,rule_correct
+0,Banaher creek sandbar,Safe,0.25,False,0.89,True
+1,Youngs creek sandbar 1,Safe,0.71,True,0.99,True
+2,Youngs creek sandbar 2,Safe,0.61,True,1.0,True
+3,Grassy meadow,Safe,0.0,False,0.07,False
+4,Flathead sandbar,Safe,0.5,False,1.0,True
+5,Flathead sandbar 2,Safe,0.78,True,1.0,True
+6,Flathead sandbar 3,Safe,0.7,True,1.0,True
+7,Flathead sandbar 4,Safe,0.8,True,1.0,True
+8,Flathead sandbar 5,Safe,0.52,True,1.0,True
+9,Flathead sandbar 6,Safe,0.85,True,1.0,True
+10,Flathead sandbar 7,Safe,0.6,True,1.0,True
+11,Flathead Meadow strip,Safe,0.79,True,0.99,True
+12,Grassy meadow 2,Safe,0.87,True,1.0,True
+13,Grassy meadow 3,Safe,0.59,True,1.0,True
+14,Grassy meadow 4,Safe,0.21,False,1.0,True
+15,Big praire Meadow,Safe,1.0,True,1.0,True
+16,Meadow strip,Safe,0.7,True,1.0,True
+17,W side Meadow,Unsafe,0.56,False,1.0,False
+18,Main zone,Unsafe,0.03,True,0.9,False
+19,Flathead Meadow,Safe,0.48,False,1.0,True
+20,Flathead sandbar 8,Unsafe,0.2,True,0.83,False
+21,Fleathead Zone,Unsafe,0.0,True,0.54,False
+22,Pilot peak zone,Unsafe,0.0,True,0.0,True
+23,Upper zone,Unsafe,0.67,False,0.1,True
+24,Tree zone,Unsafe,0.08,True,0.1,True
+25,Cayuse Mountain zone,Unsafe,0.0,True,0.13,True
+26,Flathead sandbar 9,Unsafe,0.25,True,0.97,False
+27,Flatiron Meadow,Unsafe,0.0,True,0.08,True
+28,Confluence Zone,Unsafe,0.0,True,0.16,True
+29,Slough zone,Unsafe,0.0,True,0.0,True
+30,Tree zone 2,Unsafe,0.0,True,1.0,False
+31,Fleathead Zone 3,Unsafe,0.41,True,1.0,False
+32,Tree zone 3,Unsafe,0.02,True,0.28,True
+33,Lower zone,Safe,1.0,True,1.0,True
+34,Lower zone 2,Unsafe,0.88,False,1.0,False
+35,Lower zone 3,Unsafe,0.26,True,0.98,False
+36,Lower zone 4,Unsafe,0.04,True,0.88,False
+37,Scarface zone,Unsafe,0.0,True,0.08,True
+38,Scree zone,Unsafe,0.0,True,0.14,True
+39,Big salmon,Unsafe,0.0,True,0.0,True
+40,Bartlett zone,Unsafe,0.02,True,0.15,True
+41,Upper zone,Unsafe,0.03,True,0.71,False
+42,Upper zone 2,Unsafe,0.06,True,0.56,False
+43,Sandbar zone,Safe,0.85,True,1.0,True
+44,Upper zone 3,Unsafe,0.47,True,0.96,False
+45,Lower zone 5,Unsafe,0.19,True,0.96,False
+46,Lower zone 6,Unsafe,0.0,True,0.96,False
+47,Lower zone 6,Unsafe,0.15,True,0.88,False
+48,Lake zone,Unsafe,0.06,True,0.18,True

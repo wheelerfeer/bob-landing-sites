@@ -10,3 +10,7 @@ __pycache__/
 .idea/
 .ipynb_checkpoints/
 .DS_Store
+
+# Trained Random Forest files can exceed GitHub's 100 MB limit;
+# scripts/05_train_random_forest.py recreates them.
+models/*_rf.joblib
