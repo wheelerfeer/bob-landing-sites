@@ -2,12 +2,12 @@
 
 GPHY 471 Final Project, Wheeler Feer
 
-This project uses lidar elevation, lidar vegetation height, and aerial imagery to find
-areas where a single-engine aircraft could make a survivable forced landing: a straight
+This project uses lidar elevation, Land cover classification and aerial imagery to find
+areas where a single engine light aircraft could make a survivable forced landing: a straight
 corridor of at least **300 ft**, sloping no more than **15° along** the landing direction and
 **7° across** it, clear of trees and rough ground.
 
-- **Pilot site:** Benchmark airstrip (3U7), a known runway used to test the method
+- **Test site:** Benchmark airstrip (3U7), a known runway used to test methods
 - **Study area:** South Fork Flathead River above the White River confluence
 
 ## Setup
